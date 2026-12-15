@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     // after that, serves the old copy once while it re-optimizes, so a photo swapped in under the
     // same filename would not show up. Production is unchanged and still optimizes every image.
     unoptimized: isDev,
+    // AVIF is about a third smaller than WebP at the same quality, and most of what a phone
+    // downloads here is photographs. Browsers without AVIF still get WebP.
+    formats: ["image/avif", "image/webp"],
   },
 };
 
