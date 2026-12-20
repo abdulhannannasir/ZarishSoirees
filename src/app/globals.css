@@ -445,6 +445,34 @@
   }
 }
 
+/* About page photos (about-sections.tsx, about-moments.tsx): a slow, endless push in and back out,
+   so the pictures feel alive without anything to watch. The card photos zoom less, and each starts
+   at a different point (a negative animation-delay set per card) so the pile never breathes in step. */
+@media (prefers-reduced-motion: no-preference) {
+  .slow-zoom {
+    animation: slow-zoom 22s ease-in-out infinite alternate;
+  }
+  .slow-zoom-soft {
+    animation: slow-zoom-soft 16s ease-in-out infinite alternate;
+  }
+}
+@keyframes slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+@keyframes slow-zoom-soft {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
 /* Parallax layers (scroll-motion.tsx) start slightly enlarged, so drifting never shows an edge. */
 @media (prefers-reduced-motion: no-preference) {
   [data-parallax] {
