@@ -11,7 +11,7 @@ const kicker = "text-[10px] leading-none font-medium tracking-[0.22em] text-ink-
  */
 export function AboutMoments() {
   const { moments } = ABOUT;
-  const cards = PORTFOLIO.items.map((item) => (
+  const cards = PORTFOLIO.items.map((item, index) => (
     <figure key={item.id} className="relative size-full">
       <Image
         src={item.photo.src}
@@ -19,8 +19,13 @@ export function AboutMoments() {
         fill
         draggable={false}
         sizes="(min-width: 640px) 336px, 74vw"
-        style={{ objectPosition: item.photo.focus }}
-        className="object-cover"
+        style={{
+          objectPosition: item.photo.focus,
+          transformOrigin: item.photo.focus,
+          // Each card starts at a different point in the zoom, so the pile never moves in step.
+          animationDelay: `${-index * 5}s`,
+        }}
+        className="slow-zoom-soft object-cover"
       />
       <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#1d150c]/88 via-[#1d150c]/45 to-transparent px-5 pt-16 pb-5 text-[#fff6e8]">
         <span className="block text-[10px] leading-none font-medium tracking-[0.22em] uppercase opacity-85">

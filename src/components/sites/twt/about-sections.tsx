@@ -17,8 +17,8 @@ export function AboutPhoto() {
           fill
           preload
           sizes="(min-width: 1024px) 38vw, 90vw"
-          style={{ objectPosition: ABOUT.photo.focus }}
-          className="object-cover"
+          style={{ objectPosition: ABOUT.photo.focus, transformOrigin: ABOUT.photo.focus }}
+          className="slow-zoom object-cover"
         />
       </div>
     </div>
